@@ -169,10 +169,13 @@ function getWeekCompletionRate() {
     const habitCreatedStr = formatDate(habitCreated);
 
     weekDates.forEach(dateStr => {
-      if (dateStr <= today && dateStr >= habitCreatedStr) {
-        totalCount++;
-        if (isHabitCompletedOn(habit, dateStr)) {
-          completedCount++;
+      if (dateStr <= today) {
+        const isCompleted = isHabitCompletedOn(habit, dateStr);
+        if (dateStr >= habitCreatedStr || isCompleted) {
+          totalCount++;
+          if (isCompleted) {
+            completedCount++;
+          }
         }
       }
     });
