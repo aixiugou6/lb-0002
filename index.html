@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>习惯打卡 · Habit Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>🌱 我的习惯</h1>
+      <p class="subtitle" id="todayDate"></p>
+    </header>
+
+    <section class="stats">
+      <div class="stat-card">
+        <span class="stat-icon">✅</span>
+        <div class="stat-info">
+          <span class="stat-value" id="todayCount">0</span>
+          <span class="stat-label">今日完成</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🔥</span>
+        <div class="stat-info">
+          <span class="stat-value" id="streakDays">0</span>
+          <span class="stat-label">连续天数</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">📊</span>
+        <div class="stat-info">
+          <span class="stat-value" id="weekRate">0%</span>
+          <span class="stat-label">本周完成率</span>
+        </div>
+      </div>
+    </section>
+
+    <main class="main-content">
+      <div class="habits-header">
+        <h2>习惯列表</h2>
+        <span class="habit-count" id="habitCount">0 个习惯</span>
+      </div>
+
+      <div class="habit-list" id="habitList">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">📝</div>
+          <p>还没有习惯，点击下方按钮添加第一个吧！</p>
+        </div>
+      </div>
+    </main>
+
+    <button class="fab" id="addBtn" aria-label="添加习惯">
+      <span class="fab-icon">+</span>
+    </button>
+  </div>
+
+  <div class="modal" id="addModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-content">
+      <h3>添加新习惯</h3>
+      <input
+        type="text"
+        id="habitInput"
+        placeholder="例如：每天阅读 30 分钟"
+        maxlength="30"
+      />
+      <div class="modal-actions">
+        <button class="btn btn-secondary" data-close>取消</button>
+        <button class="btn btn-primary" id="confirmAdd">确认添加</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="historyModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-content">
+      <h3 id="historyTitle">补签记录</h3>
+      <p class="modal-hint">点击日期进行补签或取消打卡</p>
+      <div class="calendar" id="calendar"></div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" data-close>关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
